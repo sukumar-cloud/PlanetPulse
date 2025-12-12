@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-8 mx-auto">
+    <div class="card eco-card mb-3">
+      <div class="card-body">
+        <h3 class="mb-2">
+          <i class="bi bi-cloud-haze2 me-1"></i> Travel pollution explorer
+        </h3>
+        <p class="text-muted mb-3">
+          Compare different travel choices and see how they change CO₂ and local air pollutants (rough estimates).
+          If you are logged in, these calculations will be saved to your pollution history.
+        </p>
+
+        <form method="post" class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Vehicle type</label>
+            <select class="form-select" name="vehicle_type">
+              <option value="car" {% if result and result.vehicle_type == 'car' %}selected{% endif %}>Car (petrol)</option>
+              <option value="bike" {% if result and result.vehicle_type == 'bike' %}selected{% endif %}>Bike / scooter</option>
+              <option value="bus" {% if result and result.vehicle_type == 'bus' %}selected{% endif %}>Bus</option>
+              <option value="metro" {% if result and result.vehicle_type == 'metro' %}selected{% endif %}>Metro / train</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Distance (km per day)</label>
+            <input type="number" class="form-control" name="distance_km" min="0" step="0.1"
+                   value="{{ result.distance_km if result else 10 }}">
+          </div>
+          <div class="col-12 d-flex justify-content-end">
+            <button type="submit" class="btn eco-btn-primary">
+              <i class="bi bi-calculator me-1"></i> Calculate
+            </button>
+          </div>
+        </form>
+
+        {% if result %}
+        <hr>
+        <h5 class="mb-2">Estimated impact</h5>
+        <p class="mb-1">
+          CO₂: <strong>{{ "%.2f"|format(result.co2_kg) }} kg / day</strong>
+        </p>
+        <p class="mb-1">
+          NOx: <strong>{{ "%.1f"|format(result.nox_g) }} g / day</strong>
+        </p>
+        <p class="mb-0">
+          PM₂.₅: <strong>{{ "%.1f"|format(result.pm25_g) }} g / day</strong>
+        </p>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="card eco-card">
+      <div class="card-body">
+        <h5 class="mb-2">Note</h5>
+        <p class="small mb-0 text-muted">
+          These numbers are simplified and for educational purposes only, to help you understand relative impacts
+          of different travel choices. Real-world emissions depend on driving style, vehicle age, fuel quality, and more.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

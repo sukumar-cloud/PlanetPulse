@@ -1,0 +1,309 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <!-- Left: questions -->
+  <div class="col-lg-8">
+    <div class="card eco-card mb-3">
+      <div class="card-body">
+        <h3 class="mb-2">
+          <i class="bi bi-droplet-half me-1"></i> Today’s water habits
+        </h3>
+        <p class="text-muted mb-3">
+          Answer a few quick questions to reflect on how you used water today. This is not to judge you – just to
+          build awareness and celebrate small improvements. 💧🌱
+        </p>
+
+        <form method="post">
+          <!-- Bathing -->
+          <h5 class="mt-2 mb-2">Bathing</h5>
+          <div class="mb-2">
+            <label class="form-label d-block">Did you take a bath today?</label>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="radio" name="bathed" id="bathedYes" value="yes" checked>
+              <label class="form-check-label" for="bathedYes">Yes</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="radio" name="bathed" id="bathedNo" value="no">
+              <label class="form-check-label" for="bathedNo">No</label>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label d-block">How did you bathe?</label>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="bath_method" id="bathShower" value="shower" checked>
+              <label class="form-check-label" for="bathShower">Shower</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="bath_method" id="bathBucket" value="bucket">
+              <label class="form-check-label" for="bathBucket">Bucket</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="bath_method" id="bathNone" value="none">
+              <label class="form-check-label" for="bathNone">I didn’t bathe</label>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="form-label">If shower: approx minutes under shower</label>
+              <input type="number" min="0" step="1" class="form-control" name="shower_minutes" placeholder="e.g., 10">
+              <div class="form-text">Shorter showers save a lot of water.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">If bucket: how many buckets?</label>
+              <input type="number" min="0" step="1" class="form-control" name="bucket_count" placeholder="e.g., 2">
+              <div class="form-text">1 bucket ≈ 15 L (approx).</div>
+            </div>
+          </div>
+
+          <hr>
+
+          <!-- Plants -->
+          <h5 class="mt-2 mb-2">Plants</h5>
+          <div class="mb-2">
+            <label class="form-label d-block">Did you water plants today?</label>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="radio" name="watered_plants" id="plantsYes" value="yes">
+              <label class="form-check-label" for="plantsYes">Yes 🌱</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="radio" name="watered_plants" id="plantsNo" value="no" checked>
+              <label class="form-check-label" for="plantsNo">No</label>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">If yes: approx buckets used for plants</label>
+            <input type="number" min="0" step="1" class="form-control" name="plant_buckets" placeholder="e.g., 1">
+            <div class="form-text">Great if you use reused water (AC water, RO reject, etc.).</div>
+          </div>
+
+          <hr>
+
+          <!-- Clothes -->
+          <h5 class="mt-2 mb-2">Clothes washing</h5>
+          <div class="mb-2">
+            <label class="form-label d-block">Did you wash clothes today?</label>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="radio" name="washed_clothes" id="clothesYes" value="yes">
+              <label class="form-check-label" for="clothesYes">Yes</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="radio" name="washed_clothes" id="clothesNo" value="no" checked>
+              <label class="form-check-label" for="clothesNo">No</label>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="form-label">Machine wash: number of loads</label>
+              <input type="number" min="0" step="1" class="form-control" name="machine_loads" placeholder="e.g., 1">
+              <div class="form-text">A full load is more efficient than many small loads.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Hand wash: number of buckets used</label>
+              <input type="number" min="0" step="1" class="form-control" name="hand_buckets" placeholder="e.g., 1">
+            </div>
+          </div>
+
+          <hr>
+
+          <!-- Dishes -->
+          <h5 class="mt-2 mb-2">Washing dishes</h5>
+          <div class="mb-2">
+            <label class="form-label d-block">Did you wash dishes today?</label>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="radio" name="washed_dishes" id="dishesYes" value="yes">
+              <label class="form-check-label" for="dishesYes">Yes</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="radio" name="washed_dishes" id="dishesNo" value="no" checked>
+              <label class="form-check-label" for="dishesNo">No</label>
+            </div>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label d-block">How did you wash dishes?</label>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="dish_method" id="dishTap" value="tap" checked>
+              <label class="form-check-label" for="dishTap">Under running tap</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="dish_method" id="dishBucket" value="bucket">
+              <label class="form-check-label" for="dishBucket">With bucket / filled sink</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="dish_method" id="dishMachine" value="dishwasher">
+              <label class="form-check-label" for="dishMachine">Dishwasher</label>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-4">
+              <label class="form-label">If tap: minutes tap running</label>
+              <input type="number" min="0" step="1" class="form-control" name="dish_minutes" placeholder="e.g., 5">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">If bucket: number of buckets</label>
+              <input type="number" min="0" step="1" class="form-control" name="dish_buckets" placeholder="e.g., 1">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">If dishwasher: number of loads</label>
+              <input type="number" min="0" step="1" class="form-control" name="dish_loads" placeholder="e.g., 1">
+            </div>
+          </div>
+
+          <hr>
+
+          <!-- Brushing & taps -->
+          <h5 class="mt-2 mb-2">Brushing / small taps</h5>
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="form-label">How many times did you brush?</label>
+              <input type="number" min="0" step="1" class="form-control" name="brushing_times" placeholder="e.g., 2">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label d-block">Did you keep tap ON while brushing?</label>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="brushing_tap_on" id="brushTapOnYes" value="yes">
+                <label class="form-check-label" for="brushTapOnYes">Yes</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="brushing_tap_on" id="brushTapOnNo" value="no" checked>
+                <label class="form-check-label" for="brushTapOnNo">No</label>
+              </div>
+            </div>
+          </div>
+
+          <hr>
+
+          <!-- Toilet -->
+          <h5 class="mt-2 mb-2">Toilet flushing</h5>
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="form-label">Approx number of flushes</label>
+              <input type="number" min="0" step="1" class="form-control" name="flush_count" placeholder="e.g., 3">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label d-block">Type of flush</label>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="flush_type" id="flushSingle" value="single" checked>
+                <label class="form-check-label" for="flushSingle">Single flush (~6 L)</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="flush_type" id="flushDual" value="dual">
+                <label class="form-check-label" for="flushDual">Dual / low-flow (avg ~4 L)</label>
+              </div>
+            </div>
+          </div>
+
+          <hr>
+
+          <!-- Floor / vehicle -->
+          <h5 class="mt-2 mb-2">Cleaning & vehicle</h5>
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="form-label">Floor cleaning: number of buckets</label>
+              <input type="number" min="0" step="1" class="form-control" name="floor_buckets" placeholder="e.g., 1">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label d-block">Did you wash any vehicle?</label>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="washed_vehicle" id="vehicleYes" value="yes">
+                <label class="form-check-label" for="vehicleYes">Yes</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="washed_vehicle" id="vehicleNo" value="no" checked>
+                <label class="form-check-label" for="vehicleNo">No</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="form-label d-block">If yes: method</label>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="vehicle_method" id="vehiclePipe" value="pipe">
+                <label class="form-check-label" for="vehiclePipe">Pipe / hose</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="vehicle_method" id="vehicleBucket" value="bucket">
+                <label class="form-check-label" for="vehicleBucket">Buckets</label>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Number of times (cars/bikes washed)</label>
+              <input type="number" min="0" step="1" class="form-control" name="vehicle_times" placeholder="e.g., 1">
+            </div>
+          </div>
+
+          <hr>
+
+          <!-- Reuse -->
+          <h5 class="mt-2 mb-2">Reused water</h5>
+          <div class="mb-3">
+            <label class="form-label">Approx buckets of reused water (AC water, RO reject, etc.)</label>
+            <input type="number" min="0" step="1" class="form-control" name="reused_buckets" placeholder="e.g., 1">
+            <div class="form-text">
+              This amount will be subtracted as “saved water” from the total – so reusing gives you “bonus points”.
+            </div>
+          </div>
+
+          <div class="mt-3 d-flex justify-content-between align-items-center">
+            <span class="small text-muted">
+              This is just a reflection tool – not an exam. 😊
+            </span>
+            <button type="submit" class="btn eco-btn-primary">
+              <i class="bi bi-droplet me-1"></i> Check my water impact
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right: result / motivation -->
+  <div class="col-lg-4">
+    <div class="card eco-card">
+      <div class="card-body">
+        <h5 class="mb-2">Today’s water summary</h5>
+        {% if result %}
+          <h3 class="mb-1">
+            {{ "%.0f"|format(result.total_l) }}
+            <small class="text-muted fs-6">L used (approx)</small>
+          </h3>
+          {% if result.saved_l and result.saved_l > 0 %}
+          <p class="small mb-1">
+            You reused about <strong>{{ "%.0f"|format(result.saved_l) }} L</strong> of water. That’s amazing! 💚
+          </p>
+          {% endif %}
+          <ul class="small mb-2">
+            {% for label, liters in result.details %}
+            <li>
+              {{ label }}:
+              {% if liters >= 0 %}
+                {{ "%.0f"|format(liters) }} L
+              {% else %}
+                saved {{ "%.0f"|format(-liters) }} L
+              {% endif %}
+            </li>
+            {% endfor %}
+          </ul>
+          <p class="mb-1">
+            {{ result.message }}
+          </p>
+          <p class="small text-muted mb-0">
+            {{ result.encouragement }}
+          </p>
+        {% else %}
+          <p class="text-muted mb-0">
+            Fill the form on the left and submit to see an approximate breakdown of your water use
+            and some ideas to save more. 💧
+          </p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

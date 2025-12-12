@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en" class="h-100">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}PlanetPulse - Modern Environmental Impact Tracker{% endblock %}</title>
+    
+    <!-- Google Fonts - Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Modern Theme CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/modern-theme.css') }}">
+    
+    {% block extra_css %}{% endblock %}
+    
+    <style>
+        /* Additional inline styles for layout */
+        .page-wrapper {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .main-content {
+            flex: 1;
+            padding: 2rem 0;
+        }
+        
+        /* Mobile menu styles */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: var(--bg-primary);
+            z-index: 9999;
+            padding: 2rem;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        .mobile-menu-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-primary);
+        }
+        
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 4rem;
+        }
+        
+        @media (max-width: 768px) {
+            .desktop-nav {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block !important;
+            }
+        }
+        
+        @media (min-width: 769px) {
+            .mobile-menu-btn {
+                display: none !important;
+            }
+        }
+        
+        /* Alert styles */
+        .alert-modern {
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius-lg);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            animation: slideInRight 0.4s ease-out;
+        }
+        
+        .alert-success {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.1));
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #065f46;
+        }
+        
+        .alert-danger {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(220, 38, 38, 0.1));
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #991b1b;
+        }
+        
+        .alert-warning {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(217, 119, 6, 0.1));
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            color: #92400e;
+        }
+        
+        .alert-info {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(37, 99, 235, 0.1));
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: #1e40af;
+        }
+        
+        .dark .alert-success { color: #6ee7b7; }
+        .dark .alert-danger { color: #fca5a5; }
+        .dark .alert-warning { color: #fcd34d; }
+        .dark .alert-info { color: #93c5fd; }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <!-- Modern Navigation -->
+        <nav class="modern-navbar">
+            <div class="container-modern">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <!-- Logo -->
+                    <a href="{{ url_for('index') }}" class="navbar-brand">
+                        <i class="fas fa-leaf"></i>
+                        <span>PlanetPulse</span>
+                    </a>
+                    
+                    <!-- Desktop Navigation -->
+                    <div class="desktop-nav" style="display: flex; align-items: center; gap: 0.5rem;">
+                        <a href="{{ url_for('index') }}" class="nav-link-modern {% if request.endpoint == 'index' %}active{% endif %}">
+                            <i class="fas fa-home"></i> Home
+                        </a>
+                        
+                        {% if user %}
+                        <a href="{{ url_for('calculate') }}" class="nav-link-modern {% if request.endpoint == 'calculate' %}active{% endif %}">
+                            <i class="fas fa-calculator"></i> Calculate
+                        </a>
+                        <a href="{{ url_for('history') }}" class="nav-link-modern {% if request.endpoint == 'history' %}active{% endif %}">
+                            <i class="fas fa-history"></i> History
+                        </a>
+                        <a href="{{ url_for('calendar_view') }}" class="nav-link-modern {% if request.endpoint == 'calendar_view' %}active{% endif %}">
+                            <i class="far fa-calendar-alt"></i> Calendar
+                        </a>
+                        <a href="{{ url_for('water_habits') }}" class="nav-link-modern {% if request.endpoint == 'water_habits' %}active{% endif %}">
+                            <i class="fas fa-tint"></i> Water
+                        </a>
+                        {% endif %}
+                        
+                        <a href="{{ url_for('pollution') }}" class="nav-link-modern {% if request.endpoint == 'pollution' %}active{% endif %}">
+                            <i class="fas fa-info-circle"></i> Info
+                        </a>
+                    </div>
+                    
+                    <!-- Right Side Actions -->
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <!-- Theme Toggle -->
+                        <button id="theme-toggle" class="modern-btn-icon" title="Toggle dark mode">
+                            <i class="fas fa-moon dark-icon"></i>
+                            <i class="fas fa-sun light-icon" style="display: none;"></i>
+                        </button>
+                        
+                        {% if user %}
+                        <!-- User Menu -->
+                        <div style="position: relative;">
+                            <button class="modern-btn-ghost" style="display: flex; align-items: center; gap: 0.5rem;">
+                                <div style="width: 2.5rem; height: 2.5rem; border-radius: 50%; background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700;">
+                                    {{ user["name"][0]|upper }}
+                                </div>
+                                <span class="desktop-only">{{ user["name"] }}</span>
+                            </button>
+                        </div>
+                        <a href="{{ url_for('logout') }}" class="modern-btn-outline" style="padding: 0.625rem 1.25rem;">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a>
+                        {% else %}
+                        <a href="{{ url_for('login') }}" class="modern-btn-ghost">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </a>
+                        <a href="{{ url_for('register') }}" class="modern-btn-primary">
+                            <i class="fas fa-user-plus"></i> Sign Up
+                        </a>
+                        {% endif %}
+                        
+                        <!-- Mobile Menu Button -->
+                        <button class="mobile-menu-btn modern-btn-icon" id="mobile-menu-toggle">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobile-menu">
+            <div class="mobile-menu-close" id="mobile-menu-close">
+                <i class="fas fa-times"></i>
+            </div>
+            <div class="mobile-nav-links">
+                <a href="{{ url_for('index') }}" class="nav-link-modern">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                {% if user %}
+                <a href="{{ url_for('calculate') }}" class="nav-link-modern">
+                    <i class="fas fa-calculator"></i> Calculate
+                </a>
+                <a href="{{ url_for('history') }}" class="nav-link-modern">
+                    <i class="fas fa-history"></i> History
+                </a>
+                <a href="{{ url_for('calendar_view') }}" class="nav-link-modern">
+                    <i class="far fa-calendar-alt"></i> Calendar
+                </a>
+                <a href="{{ url_for('water_habits') }}" class="nav-link-modern">
+                    <i class="fas fa-tint"></i> Water
+                </a>
+                {% endif %}
+                <a href="{{ url_for('pollution') }}" class="nav-link-modern">
+                    <i class="fas fa-info-circle"></i> Info
+                </a>
+            </div>
+        </div>
+        
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="container-modern" style="margin-top: 1.5rem;">
+                    {% for category, message in messages %}
+                        <div class="alert-modern alert-{{ category }}">
+                            <i class="fas fa-{% if category == 'success' %}check-circle{% elif category == 'danger' %}exclamation-circle{% elif category == 'warning' %}exclamation-triangle{% else %}info-circle{% endif %}"></i>
+                            <span>{{ message }}</span>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container-modern">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+        
+        <!-- Modern Footer -->
+        <footer class="modern-footer">
+            <div class="container-modern">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem; margin-bottom: 2rem;">
+                    <!-- Brand Section -->
+                    <div>
+                        <h3 class="footer-gradient-text" style="font-size: 1.5rem; margin-bottom: 1rem;">
+                            <i class="fas fa-leaf"></i> PlanetPulse
+                        </h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                            Track your environmental impact and make a positive difference for our planet.
+                        </p>
+                        <div style="display: flex; gap: 0.75rem;">
+                            <a href="#" class="modern-btn-icon" style="width: 2.5rem; height: 2.5rem;">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="modern-btn-icon" style="width: 2.5rem; height: 2.5rem;">
+                                <i class="fab fa-facebook"></i>
+                            </a>
+                            <a href="#" class="modern-btn-icon" style="width: 2.5rem; height: 2.5rem;">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="modern-btn-icon" style="width: 2.5rem; height: 2.5rem;">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Links -->
+                    <div>
+                        <h4 style="margin-bottom: 1rem; color: var(--text-primary);">Quick Links</h4>
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <a href="{{ url_for('index') }}" style="color: var(--text-secondary); text-decoration: none; transition: color 0.2s;">Home</a>
+                            <a href="{{ url_for('calculate') }}" style="color: var(--text-secondary); text-decoration: none; transition: color 0.2s;">Calculate</a>
+                            <a href="{{ url_for('history') }}" style="color: var(--text-secondary); text-decoration: none; transition: color 0.2s;">History</a>
+                            <a href="{{ url_for('pollution') }}" style="color: var(--text-secondary); text-decoration: none; transition: color 0.2s;">Pollution Info</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Resources -->
+                    <div>
+                        <h4 style="margin-bottom: 1rem; color: var(--text-primary);">Resources</h4>
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <a href="#" style="color: var(--text-secondary); text-decoration: none; transition: color 0.2s;">About Us</a>
+                            <a href="#" style="color: var(--text-secondary); text-decoration: none; transition: color 0.2s;">Blog</a>
+                            <a href="#" style="color: var(--text-secondary); text-decoration: none; transition: color 0.2s;">FAQs</a>
+                            <a href="#" style="color: var(--text-secondary); text-decoration: none; transition: color 0.2s;">Contact</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Copyright -->
+                <div style="border-top: 1px solid var(--border-color); padding-top: 1.5rem; text-align: center;">
+                    <p style="color: var(--text-tertiary); font-size: 0.875rem;">
+                        © 2024 PlanetPulse. All rights reserved. Made with <i class="fas fa-heart" style="color: #ec4899;"></i> for the planet.
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Scripts -->
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+        const darkIcon = document.querySelector('.dark-icon');
+        const lightIcon = document.querySelector('.light-icon');
+        
+        // Check for saved theme preference or default to light mode
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        if (currentTheme === 'dark') {
+            html.classList.add('dark');
+            darkIcon.style.display = 'none';
+            lightIcon.style.display = 'block';
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            const isDark = html.classList.contains('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            
+            darkIcon.style.display = isDark ? 'none' : 'block';
+            lightIcon.style.display = isDark ? 'block' : 'none';
+        });
+        
+        // Mobile Menu Toggle
+        const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuClose = document.getElementById('mobile-menu-close');
+        
+        mobileMenuToggle.addEventListener('click', () => {
+            mobileMenu.style.display = 'block';
+            setTimeout(() => {
+                mobileMenu.classList.add('active');
+            }, 10);
+        });
+        
+        mobileMenuClose.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+            setTimeout(() => {
+                mobileMenu.style.display = 'none';
+            }, 300);
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.mobile-nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                setTimeout(() => {
+                    mobileMenu.style.display = 'none';
+                }, 300);
+            });
+        });
+        
+        // Add animation classes on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '0';
+                    entry.target.classList.add('animate-fade-in-up');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all cards
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.modern-card, .stat-card, .glass-card').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

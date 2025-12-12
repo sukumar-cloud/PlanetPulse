@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-10 mx-auto">
+
+    <!-- Carbon history -->
+    <div class="card eco-card mb-3">
+      <div class="card-body">
+        <h3 class="mb-3">
+          <i class="bi bi-clock-history me-1"></i> Carbon footprint logs
+        </h3>
+        {% if calculations %}
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Date</th>
+                <th>Total (kg CO₂e)</th>
+                <th>Period</th>
+                <th>View</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for c in calculations %}
+              <tr>
+                <td>{{ c["created_at"][:10] }}</td>
+                <td>{{ "%.2f"|format(c["total_emission_kg"]) }}</td>
+                <td>{{ c["period_type"] }}</td>
+                <td>
+                  <a href="{{ url_for('result', calc_id=c['id']) }}" class="btn btn-sm btn-outline-success rounded-pill">
+                    Details
+                  </a>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <p class="mb-0 text-muted">
+          No carbon logs yet. Log today’s activities to start building your journey.
+        </p>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Water history -->
+    <div class="card eco-card mb-3">
+      <div class="card-body">
+        <h3 class="mb-3">
+          <i class="bi bi-droplet-half me-1"></i> Water usage reflection
+        </h3>
+        {% if water_logs %}
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Date</th>
+                <th>Total water (L)</th>
+                <th>Reused / saved (L)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for w in water_logs %}
+              <tr>
+                <td>{{ w["created_at"][:10] }}</td>
+                <td>{{ "%.0f"|format(w["total_l"]) }}</td>
+                <td>{{ "%.0f"|format(w["saved_l"]) }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <p class="mb-0 text-muted">
+          No water reflection entries yet. Visit the “Water habits” page to start tracking.
+        </p>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Pollution history -->
+    <div class="card eco-card">
+      <div class="card-body">
+        <h3 class="mb-3">
+          <i class="bi bi-cloud-haze2 me-1"></i> Travel pollution logs
+        </h3>
+        {% if pollution_logs %}
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Date</th>
+                <th>Vehicle</th>
+                <th>Distance (km)</th>
+                <th>CO₂ (kg)</th>
+                <th>NOx (g)</th>
+                <th>PM₂.₅ (g)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for p in pollution_logs %}
+              <tr>
+                <td>{{ p["created_at"][:10] }}</td>
+                <td>{{ p["vehicle_type"] }}</td>
+                <td>{{ "%.1f"|format(p["distance_km"]) }}</td>
+                <td>{{ "%.2f"|format(p["co2_kg"]) }}</td>
+                <td>{{ "%.1f"|format(p["nox_g"]) }}</td>
+                <td>{{ "%.1f"|format(p["pm25_g"]) }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <p class="mb-0 text-muted">
+          No pollution logs yet. Use the “Pollution” page to explore and save your commute impact.
+        </p>
+        {% endif %}
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
